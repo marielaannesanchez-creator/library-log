@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Book;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class BookController extends Controller
 {
@@ -34,8 +35,43 @@ class BookController extends Controller
             ->with('success', 'Book added successfully.');
     }
 
-    public function show(string $id) {}
-    public function edit(string $id) {}
-    public function update(Request $request, string $id) {}
-    public function destroy(string $id) {}
+public function show(Book $book)
+{
+    $book->load('borrowings');
+    return view('books.show', compact('book'));
+}
+
+public function edit(Book $book)
+{
+    return view('books.edit', compact('book'));
+}
+
+public function update(Request $request, Book $book)
+{
+    $validated = $request->validate([
+        'title' => 'required|string|max:255',
+        'author' => 'required|string|max:255',
+        'isbn' => ['required', 'string', 'max:255', Rule::unique('books', 'isbn')->ignore($book->id)],
+        'category' => 'nullable|string|max:255',
+        'copies_available' => 'required|integer|min:0',
+    ]);
+
+    $book->update($validated);
+
+    return redirect()->route('books.index')
+        ->with('success', 'Book updated successfully.');
+}
+
+public function destroy(Book $book)
+{
+    // Business Rule #4: cannot delete if it has unreturned borrowings
+    if ($book->borrowings()->whereNull('returned_at')->exists()) {
+        return redirect()->route('books.index')
+            ->with('error', 'Cannot delete this book because it still has unreturned borrowings.');
+    }
+
+    $book->delete();
+
+    return redirect()->route('books.index')
+        ->with('success', 'Book deleted successfully.');
 }
