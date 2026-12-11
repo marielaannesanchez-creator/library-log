@@ -121,8 +121,10 @@
             <div class="navbar-nav flex-row">
                 <a class="nav-link {{ request()->routeIs('books.*') ? 'active' : '' }}"
                    href="{{ route('books.index') }}"><i class="bi bi-journal-bookmark-fill"></i> Books</a>
-                <a class="nav-link" href="#"><i class="bi bi-box-arrow-right"></i> Borrow a Book</a>
-                <a class="nav-link" href="#"><i class="bi bi-clock-history"></i> Borrowing Log</a>
+                <a class="nav-link {{ request()->routeIs('borrowings.create') ? 'active' : '' }}"
+                href="{{ route('borrowings.create') }}"><i class="bi bi-box-arrow-right"></i> Borrow a Book</a>
+                <a class="nav-link {{ request()->routeIs('borrowings.index') ? 'active' : '' }}"
+                href="{{ route('borrowings.index') }}"><i class="bi bi-clock-history"></i> Borrowing Log</a>
             </div>
         </div>
     </nav>
