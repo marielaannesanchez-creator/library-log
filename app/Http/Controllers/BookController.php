@@ -75,3 +75,4 @@ public function destroy(Book $book)
     return redirect()->route('books.index')
         ->with('success', 'Book deleted successfully.');
 }
+}

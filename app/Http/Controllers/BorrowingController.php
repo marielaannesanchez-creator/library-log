@@ -8,11 +8,11 @@ use Illuminate\Http\Request;
 
 class BorrowingController extends Controller
 {
-    public function index()
-    {
-        // Built fully on Day 5 and 6
-        return 'Borrowing log coming on Day 5';
-    }
+    public function index(){
+        
+    $borrowings = Borrowing::with('book')->latest('id')->get();
+    return view('borrowings.index', compact('borrowings'));
+}
 
     public function create()
     {
@@ -54,7 +54,17 @@ class BorrowingController extends Controller
     }
 
     public function returnBook(Borrowing $borrowing)
-    {
-        // Built on Day 5
+{
+    // Rule #5: cannot return the same borrowing twice
+    if ($borrowing->returned_at !== null) {
+        return redirect()->route('borrowings.index')
+            ->with('error', 'This book has already been returned.');
     }
+
+    $borrowing->update(['returned_at' => today()]);
+    $borrowing->book->increment('copies_available');
+
+    return redirect()->route('borrowings.index')
+        ->with('success', 'Book returned successfully.');
+}
 }
