@@ -103,6 +103,12 @@
             --bs-btn-hover-border-color: var(--pink-300);
         }
 
+        .table-danger > td {
+            background-color: #ffd1d1 !important;
+            color: #9b1c1c;
+            font-weight: 500;
+}
+
         /* Alerts */
         .alert { border-radius: 14px; border: none; box-shadow: 0 3px 10px rgba(0, 0, 0, .06); }
         .alert-success { background: #e6f9ef; color: #146c43; }

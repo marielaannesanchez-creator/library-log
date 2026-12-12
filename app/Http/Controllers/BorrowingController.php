@@ -8,10 +8,25 @@ use Illuminate\Http\Request;
 
 class BorrowingController extends Controller
 {
-    public function index(){
-        
-    $borrowings = Borrowing::with('book')->latest('id')->get();
-    return view('borrowings.index', compact('borrowings'));
+    public function index(Request $request)
+{
+    $status = $request->query('status', 'all');
+
+    $query = Borrowing::with('book')->latest('id');
+
+    if ($status === 'borrowed') {
+        $query->whereNull('returned_at')
+              ->where('due_date', '>=', today());
+    } elseif ($status === 'overdue') {
+        $query->whereNull('returned_at')
+              ->where('due_date', '<', today());
+    } elseif ($status === 'returned') {
+        $query->whereNotNull('returned_at');
+    }
+
+    $borrowings = $query->get();
+
+    return view('borrowings.index', compact('borrowings', 'status'));
 }
 
     public function create()
