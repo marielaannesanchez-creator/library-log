@@ -31,14 +31,12 @@ class BorrowingController extends Controller
 
     public function create()
     {
-        // Only books with copies available (Rule #1 in the dropdown)
         $books = Book::where('copies_available', '>', 0)->orderBy('title')->get();
         return view('borrowings.create', compact('books'));
     }
 
     public function store(Request $request)
     {
-        // Rule #2: due date must be after today
         $validated = $request->validate([
             'book_id' => 'required|exists:books,id',
             'borrower_name' => 'required|string|max:255',
@@ -48,7 +46,6 @@ class BorrowingController extends Controller
 
         $book = Book::findOrFail($validated['book_id']);
 
-        // Rule #1: cannot borrow if no copies are available
         if ($book->copies_available <= 0) {
             return back()->withInput()
                 ->with('error', 'This book has no copies available.');
@@ -70,7 +67,6 @@ class BorrowingController extends Controller
 
     public function returnBook(Borrowing $borrowing)
 {
-    // Rule #5: cannot return the same borrowing twice
     if ($borrowing->returned_at !== null) {
         return redirect()->route('borrowings.index')
             ->with('error', 'This book has already been returned.');

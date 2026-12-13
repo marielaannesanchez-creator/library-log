@@ -36,18 +36,15 @@ class DatabaseSeeder extends Seeder
             'copies_available' => 3,
         ]));
 
-        // 3 returned
         foreach ($books->slice(0, 3) as $book) {
             Borrowing::factory()->returned()->create(['book_id' => $book->id]);
         }
 
-        // 4 currently borrowed
         foreach ($books->slice(3, 4) as $book) {
             Borrowing::factory()->create(['book_id' => $book->id]);
             $book->decrement('copies_available');
         }
 
-        // 3 overdue
         foreach ($books->slice(7, 3) as $book) {
             Borrowing::factory()->overdue()->create(['book_id' => $book->id]);
             $book->decrement('copies_available');

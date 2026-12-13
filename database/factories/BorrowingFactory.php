@@ -22,7 +22,6 @@ class BorrowingFactory extends Factory
         ];
     }
 
-    // Returned borrowing
     public function returned(): static
     {
         return $this->state(fn () => [
@@ -32,7 +31,6 @@ class BorrowingFactory extends Factory
         ]);
     }
 
-    // Overdue borrowing (not returned, due date passed)
     public function overdue(): static
     {
         return $this->state(fn () => [

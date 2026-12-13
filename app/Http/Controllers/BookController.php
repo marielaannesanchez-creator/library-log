@@ -64,7 +64,6 @@ public function update(Request $request, Book $book)
 
 public function destroy(Book $book)
 {
-    // Business Rule #4: cannot delete if it has unreturned borrowings
     if ($book->borrowings()->whereNull('returned_at')->exists()) {
         return redirect()->route('books.index')
             ->with('error', 'Cannot delete this book because it still has unreturned borrowings.');
