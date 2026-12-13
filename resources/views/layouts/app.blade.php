@@ -7,7 +7,7 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
 
     <style>
         :root {
@@ -23,7 +23,7 @@
         }
 
         body {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Nunito', sans-serif;
             background-color: var(--pink-50);
             background-image:
                 radial-gradient(var(--pink-100) 2px, transparent 2px);
@@ -38,9 +38,24 @@
             box-shadow: 0 4px 16px rgba(190, 24, 93, .08);
         }
         .navbar-brand {
-            font-family: 'Pacifico', cursive;
-            font-size: 1.6rem;
+            display: inline-flex;
+            align-items: center;
+            gap: .65rem;
+            padding: .25rem 0;
             color: var(--pink-700) !important;
+            text-decoration: none;
+        }
+        .brand-logo {
+            display: block;
+            height: 52px;
+            width: auto;
+            object-fit: contain;
+        }
+        .brand-name {
+            font-family: 'Pacifico', cursive;
+            font-size: 1.55rem;
+            line-height: 1;
+            letter-spacing: .01em;
         }
         .navbar .nav-link {
             color: var(--pink-700) !important;
@@ -57,7 +72,11 @@
         }
 
         /* Headings */
-        h2, h4 { color: var(--pink-700); font-weight: 600; }
+        h1, h2, h4 {
+            color: var(--pink-700);
+            font-weight: 700;
+            letter-spacing: -.02em;
+        }
 
         /* Cards and forms */
         .card {
@@ -256,7 +275,10 @@
     <nav class="navbar navbar-expand-lg navbar-pink mb-4">
         <div class="container">
             <a class="navbar-brand" href="{{ route('books.index') }}">
-                <i class="bi bi-book-half"></i> Library Log
+                <img src="{{ asset('snoopy-books-logo.png') }}?v=2"
+                     alt="Snoopy sleeping on books"
+                     class="brand-logo">
+                <span class="brand-name">Library Log</span>
             </a>
             <div class="navbar-nav flex-row">
                 <a class="nav-link {{ request()->routeIs('books.*') ? 'active' : '' }}"
