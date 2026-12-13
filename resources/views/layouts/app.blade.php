@@ -13,10 +13,13 @@
         :root {
             --pink-50: #fff0f6;
             --pink-100: #ffd6e7;
+            --pink-200: #ffbdd8;
             --pink-300: #ff8fb8;
             --pink-500: #ec4899;
             --pink-600: #db2777;
             --pink-700: #be185d;
+            --ink-700: #4a2c3a;
+            --ink-500: #725463;
         }
 
         body {
@@ -30,25 +33,27 @@
 
         /* Navbar */
         .navbar-pink {
-            background: linear-gradient(90deg, var(--pink-500), var(--pink-300));
-            box-shadow: 0 4px 12px rgba(236, 72, 153, .3);
+            background: var(--pink-100);
+            border-bottom: 1px solid var(--pink-200);
+            box-shadow: 0 4px 16px rgba(190, 24, 93, .08);
         }
         .navbar-brand {
             font-family: 'Pacifico', cursive;
             font-size: 1.6rem;
-            color: #fff !important;
+            color: var(--pink-700) !important;
         }
         .navbar .nav-link {
-            color: #fff !important;
+            color: var(--pink-700) !important;
             font-weight: 500;
             border-radius: 20px;
             padding: .4rem 1rem !important;
             margin-left: .25rem;
-            transition: background .2s;
+            transition: background .2s, color .2s;
         }
         .navbar .nav-link:hover,
         .navbar .nav-link.active {
-            background: rgba(255, 255, 255, .25);
+            background: var(--pink-500);
+            color: #fff !important;
         }
 
         /* Headings */
@@ -72,17 +77,30 @@
         /* Tables */
         .table {
             --bs-table-striped-bg: var(--pink-50);
-            border-radius: 14px;
-            overflow: hidden;
-            box-shadow: 0 6px 18px rgba(236, 72, 153, .12);
+            margin-bottom: 0;
         }
         .table thead th {
-            background: var(--pink-500);
-            color: #fff;
-            border-color: var(--pink-500);
-            font-weight: 500;
+            background: var(--pink-100);
+            color: var(--pink-700);
+            border-color: var(--pink-200);
+            font-size: .78rem;
+            font-weight: 600;
+            letter-spacing: .035em;
+            text-transform: uppercase;
+            padding: .95rem 1.1rem;
+            white-space: nowrap;
         }
-        .table td { border-color: var(--pink-100); vertical-align: middle; }
+        .table td {
+            border-color: var(--pink-100);
+            vertical-align: middle;
+            padding: 1rem 1.1rem;
+        }
+        .table tbody tr {
+            transition: background-color .15s ease;
+        }
+        .table tbody tr:hover {
+            --bs-table-hover-bg: #fff7fa;
+        }
 
         /* Buttons */
         .btn { border-radius: 20px; font-weight: 500; }
@@ -103,6 +121,101 @@
             --bs-btn-hover-border-color: var(--pink-300);
         }
 
+        .btn-action {
+            --bs-btn-padding-y: .35rem;
+            --bs-btn-padding-x: .65rem;
+            --bs-btn-font-size: .78rem;
+            border-radius: 10px;
+            box-shadow: none;
+        }
+        .btn-view {
+            --bs-btn-bg: var(--pink-100);
+            --bs-btn-border-color: var(--pink-100);
+            --bs-btn-color: var(--pink-700);
+            --bs-btn-hover-bg: var(--pink-200);
+            --bs-btn-hover-border-color: var(--pink-200);
+            --bs-btn-hover-color: var(--pink-700);
+        }
+        .btn-edit {
+            --bs-btn-bg: #fff;
+            --bs-btn-border-color: var(--pink-300);
+            --bs-btn-color: var(--pink-600);
+            --bs-btn-hover-bg: var(--pink-50);
+            --bs-btn-hover-border-color: var(--pink-500);
+            --bs-btn-hover-color: var(--pink-700);
+        }
+        .btn-delete {
+            --bs-btn-bg: var(--pink-600);
+            --bs-btn-border-color: var(--pink-600);
+            --bs-btn-color: #fff;
+            --bs-btn-hover-bg: var(--pink-700);
+            --bs-btn-hover-border-color: var(--pink-700);
+        }
+
+        .page-header {
+            background: rgba(255, 255, 255, .82);
+            border: 1px solid var(--pink-100);
+            border-radius: 18px;
+            box-shadow: 0 8px 24px rgba(190, 24, 93, .08);
+            padding: 1.35rem 1.5rem;
+        }
+        .page-title {
+            color: var(--ink-700);
+            font-size: clamp(1.55rem, 3vw, 2rem);
+            font-weight: 600;
+            margin: 0;
+        }
+        .page-subtitle {
+            color: var(--ink-500);
+            font-size: .92rem;
+            margin: .35rem 0 0;
+        }
+        .book-count {
+            background: var(--pink-50);
+            border: 1px solid var(--pink-100);
+            border-radius: 999px;
+            color: var(--pink-700);
+            font-size: .82rem;
+            font-weight: 600;
+            padding: .45rem .85rem;
+        }
+        .table-card {
+            background: #fff;
+            border: 1px solid var(--pink-100);
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(190, 24, 93, .09);
+            overflow: hidden;
+        }
+        .book-title {
+            color: var(--ink-700);
+            font-weight: 600;
+        }
+        .book-meta {
+            color: var(--ink-500);
+        }
+        .copies-badge {
+            background: var(--pink-50);
+            border: 1px solid var(--pink-100);
+            border-radius: 999px;
+            color: var(--pink-700);
+            display: inline-block;
+            font-size: .82rem;
+            font-weight: 600;
+            min-width: 2.25rem;
+            padding: .35rem .65rem;
+            text-align: center;
+        }
+        .action-group {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: .45rem;
+            justify-content: flex-end;
+        }
+        .empty-state {
+            color: var(--ink-500);
+            padding: 3rem 1rem !important;
+        }
+
         .table-danger > td {
             background-color: #ffd1d1 !important;
             color: #9b1c1c;
@@ -116,6 +229,27 @@
 
         /* Footer */
         footer { color: var(--pink-600); font-size: .9rem; }
+
+        @media (max-width: 767.98px) {
+            .navbar .container {
+                flex-wrap: wrap;
+                gap: .75rem;
+            }
+            .navbar-nav {
+                overflow-x: auto;
+                width: 100%;
+            }
+            .navbar .nav-link {
+                white-space: nowrap;
+            }
+            .page-header {
+                align-items: flex-start !important;
+                gap: 1rem;
+            }
+            .action-group {
+                justify-content: flex-start;
+            }
+        }
     </style>
 </head>
 <body>
